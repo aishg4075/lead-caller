@@ -13,8 +13,11 @@ import httpx
 from . import config
 
 SARVAM = "https://api.sarvam.ai"
-HINDI = re.compile(r"[\u0900-\u097F]|\b(namaste|haan|nahi|mujhe|hai|hain|hoon|kya|kal|aap|aapko|boliye|bolo"
-                   r"|theek|karna|mein|kitna)\b", re.I)
+HINDI = re.compile(r"[\u0900-\u097F]|\b(namaste|ji|haan|nahi|nahin|mujhe|mera|meri|hai|hain|hoon|kya|kyun|kaun|kab|kitna|kitne"
+                   r"|kal|aap|aapko|boliye|bolo|batao|bataiye|theek|accha|karna|karta|karti|chahiye|mein|ka|ki|ke|ko|se|tak"
+                   r"|aur|abhi|agle|baje|subah|shaam)\b", re.I)
+ENGLISH = re.compile(r"\b(i|you|we|the|a|an|is|are|am|was|my|your|this|that|it|to|of|for|in|and|can|do|does|what|when"
+                     r"|how|will|would|have|not|please)\b", re.I)
 _http = httpx.Client(timeout=20)
 
 
@@ -72,6 +75,11 @@ def transcribe(audio: bytes, content_type: str = "audio/wav") -> str:
 def is_hindi(text: str) -> bool:
     """True for Devanagari and for Hindi typed in English letters."""
     return bool(HINDI.search(text))
+
+
+def is_english(text: str) -> bool:
+    """True for a clear English sentence, not a short reply like "Next month"."""
+    return not is_hindi(text) and len(ENGLISH.findall(text)) >= 2
 
 
 def speak(text: str, hindi: bool | None = None) -> bytes:

@@ -3,7 +3,8 @@
 The model fills a JSON object with the caller's intent, any new details (each
 with a quote from the caller) and a reply. The checks below then drop details
 the caller never said, block bookings that are missing information, and
-replace replies that state a number that is not in the fact sheet.
+replace replies that state a number that is not in the fact sheet. A booking
+always includes the fee, even if the model forgot to say it.
 """
 
 import re
@@ -52,6 +53,8 @@ GOODBYES = {
     "handoff": ("I will ask a person from our team to call you. Thank you, goodbye.",
                 "हमारी team से कोई आपको call करेगा। धन्यवाद, नमस्ते।"),
 }
+FEE_NOTE = ("The fee is 24,000 rupees, or 6 instalments of 4,000.",
+            "इसकी fee 24,000 रुपये है, या 4,000 की 6 किस्तें।")
 CONFIRM_LATER = ("Our counsellor will confirm that for you.", "यह हमारे counsellor confirm करके बताएँगे।")
 OPT_OUT = re.compile(
     r"(do not|don'?t|stop|never) (ever )?call|remove (me|my number)|(call|phone) (mat|na) kar"
@@ -118,11 +121,16 @@ class Call:
     def missing(self) -> list[str]:
         return [s for s in SLOTS if s not in self.slots]
 
+    def fee_said(self) -> bool:
+        return any("24000" in m["content"].replace(",", "") for m in self.history if m["role"] == "assistant")
+
     def _system(self) -> str:
         known = "\n".join(f"- {k}: {v}" for k, v in self.slots.items()) or "- nothing yet"
         missing = "\n".join(f"- {s}: {SLOTS[s]}" for s in self.missing()) or "- nothing, you can book"
         return (self.template.replace("{{facts}}", FACTS)
-                .replace("{{known}}", known).replace("{{missing}}", missing))
+                .replace("{{known}}", known).replace("{{missing}}", missing)
+                .replace("{{language}}", ("English", "Hindi")[self.speaks_hindi()])
+                .replace("{{fee_said}}", "yes" if self.fee_said() else "no"))
 
     def _finish(self, outcome: str, reply: str | None = None) -> str:
         self.outcome, self.asking = outcome, "none"
@@ -131,8 +139,19 @@ class Call:
         return reply
 
     def _in_callers_language(self, pair: tuple[str, str]) -> str:
-        said = [m["content"] for m in self.history if m["role"] == "user"]
-        return pair[bool(said) and providers.is_hindi(said[-1])]
+        return pair[self.speaks_hindi()]
+
+    def speaks_hindi(self) -> bool:
+        """Mixed Hindi and English counts as Hindi. A short reply such as "Next
+        month" does not change the language, but a full English sentence does."""
+        hindi = False
+        for m in self.history:
+            if m["role"] == "user":
+                if providers.is_hindi(m["content"]):
+                    hindi = True
+                elif providers.is_english(m["content"]):
+                    hindi = False
+        return hindi
 
     def _ask_missing(self) -> str:
         """Ask the next question in fixed words, in the caller's language."""
@@ -163,7 +182,12 @@ class Call:
             return self._finish("handoff")
 
         started = time.perf_counter()
-        turn = self._ask_model()
+        try:
+            turn = self._ask_model()
+        except Exception:  # forget this turn so the caller can say it again
+            self.history.pop()
+            self.turns -= 1
+            raise
         self.latencies.append(time.perf_counter() - started)
         return self._apply(turn)
 
@@ -203,6 +227,9 @@ class Call:
             return self._finish("not_interested", reply)
         if turn.action == "book":
             if not self.missing():
+                if not self.fee_said() and "24000" not in reply.replace(",", ""):
+                    self.guards.append("fee_added")
+                    reply += " " + self._in_callers_language(FEE_NOTE)
                 return self._finish("booked", reply)
             self.guards.append("early_booking")
             reply = self._ask_missing()

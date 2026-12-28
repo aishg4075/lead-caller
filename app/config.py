@@ -22,4 +22,4 @@ LLM_API_KEY = os.getenv("LLM_API_KEY", "")
 LLM_REASONING_EFFORT = os.getenv("LLM_REASONING_EFFORT", "")  # OpenAI models only
 SARVAM_API_KEY = os.getenv("SARVAM_API_KEY", "")
 SARVAM_SPEAKER = os.getenv("SARVAM_SPEAKER", "")
-PROMPT_VERSION = os.getenv("PROMPT_VERSION") or "v4"
+PROMPT_VERSION = os.getenv("PROMPT_VERSION") or "v5"

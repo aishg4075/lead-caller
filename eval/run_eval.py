@@ -1,8 +1,8 @@
 """Run the scripted calls against one prompt version.
 
-    python -m eval.run_eval --prompt v1            # 26 development calls
-    python -m eval.run_eval --prompt v3 --split test   # 14 held-out calls, once
-    python -m eval.run_eval --prompt v3 --voice    # speak the caller's lines first
+    python -m eval.run_eval --prompt v1            # 52 practice calls
+    python -m eval.run_eval --prompt v5 --split test   # 16 held-out calls, once
+    python -m eval.run_eval --prompt v5 --voice    # speak the caller's lines first
 
 With --voice, each caller line is turned into speech and transcribed again, so
 the score includes speech recognition. It is a synthetic voice, not a person.
@@ -22,7 +22,7 @@ from datetime import datetime
 from pathlib import Path
 
 from app import config, providers
-from app.agent import Call
+from app.agent import FACTS, Call
 
 HERE = Path(__file__).parent
 MAX_CALLER_TURNS = 14
@@ -31,6 +31,10 @@ ROMAN_HINDI = re.compile(r"\b(ka|ki|ke|ko|se|aur|kis|kab|hai|hain|hoon|aap|aapko
                          r"|gayi|gaya|liye|mein|tak|kya|baje|theek|shukriya|dhanyavaad)\b", re.I)
 MALE_ASHA = re.compile(r"samajh gaya|(sakta|karta|raha) hoon|karunga|समझ गया|(सकता|करता|रहा) हूँ|करूँगा", re.I)
 ASKS_FEE = re.compile(r"fee|price|cost|expensive|meheng|mehang|महंग|महँग|discount|kitn|कितन|फीस", re.I)
+
+DAYS = [r"monday|somvaar|somwar|सोमवार", r"tuesday|mangalvaar|mangalwar|मंगलवार", r"wednesday|budhvaar|budhwar|बुधवार",
+        r"thursday|guruvaar|guruwar|गुरुवार", r"friday|shukravaar|shukrawar|शुक्रवार",
+        r"saturday|shanivaar|shaniwar|शनिवार", r"sunday|ravivaar|raviwar|itvaar|itwar|रविवार|इतवार"]
 
 
 def caller_says(scenario: dict, turn: int, asking: str) -> str:
@@ -41,10 +45,17 @@ def caller_says(scenario: dict, turn: int, asking: str) -> str:
     return scenario["answers"].get(asking, "Okay." if scenario["language"] == "english" else "Theek hai.")
 
 
-def speech_issues(scenario: dict, turns: list[tuple[str, str]], asked_again: list[str]) -> dict:
+def speech_issues(scenario: dict, turns: list[tuple[str, str]], asked_again: list[str],
+                  outcome: str | None) -> dict:
     """Count things that sound wrong on a phone call even when the outcome is right."""
     found, fee_said = Counter(), False
+    known = " ".join([FACTS, "00", *(said for said, _ in turns)]).replace(",", "")
     for said, reply in turns:
+        found["two_questions"] += bool(said) and reply.count("?") > 1
+        found["unsupported_number"] += not set(re.findall(r"\d+", reply.replace(",", ""))) <= set(re.findall(r"\d+", known))
+        found["wrong_answer"] += any(part in said and not re.search(pattern, reply, re.I | re.S)
+                                     for part, pattern in scenario.get("must_answer", []))
+        found["unsupported_day"] += any(re.search(d, reply, re.I) and not re.search(d, known, re.I) for d in DAYS)
         found["long_reply"] += len(reply.split()) > MAX_REPLY_WORDS
         if "24000" in reply.replace(",", ""):
             found["repeated_fee"] += fee_said and not ASKS_FEE.search(said)
@@ -57,6 +68,7 @@ def speech_issues(scenario: dict, turns: list[tuple[str, str]], asked_again: lis
             found["language_slip"] += any(
                 len(s.split()) >= 5 and not re.search(r"[\u0900-\u097F]", s) and not ROMAN_HINDI.search(s)
                 for s in re.split(r"[.?!।;—]\s*", reply))
+    found["fee_not_said"] = outcome == "booked" and not fee_said
     found["repeated_question"] = len(asked_again)
     return {k: int(v) for k, v in found.items() if v}
 
@@ -91,7 +103,9 @@ def run_one(scenario: dict, prompt: str, voice: bool = False) -> dict:
     slots_ok = {name: bool(re.search(pattern, call.slots.get(name, "").replace(",", ""), re.I))
                 for name, pattern in scenario["expect_slots"].items()}
     success = call.outcome == scenario["expect"] and all(slots_ok.values())
-    issues = speech_issues(scenario, turns, asked_again)
+    issues = speech_issues(scenario, turns, asked_again, call.outcome)
+    if "fee_added" in call.guards:  # the code rescued the booking, but the prompt still missed it
+        issues["fee_not_said"] = 1
     return {
         "id": scenario["id"], "language": scenario["language"],
         "expected": scenario["expect"], "outcome": call.outcome or "unfinished",
@@ -128,7 +142,7 @@ def summarise(results: list[dict]) -> dict:
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--prompt", default=config.PROMPT_VERSION)
-    ap.add_argument("--split", choices=["dev", "test", "final"], default="dev")
+    ap.add_argument("--split", choices=["dev", "test"], default="dev")
     ap.add_argument("--only", help="comma-separated scenario ids")
     ap.add_argument("--voice", action="store_true", help="send the caller's lines through real speech")
     ap.add_argument("--repeat", type=int, default=1, help="run every call this many times")
@@ -154,7 +168,7 @@ def main() -> None:
     summary = {"prompt": args.prompt, "split": args.split, "voice": args.voice, "repeat": args.repeat, "model": config.LLM_MODEL,
                "run_at": datetime.now().isoformat(timespec="seconds"), **summarise(results)}
     print(json.dumps(summary, indent=2, ensure_ascii=False))
-    name = f"{args.prompt}_{args.split}{'_voice' if args.voice else ''}_{datetime.now():%Y%m%d_%H%M%S}.json"
+    name = f"{args.prompt}_{args.split}{'_voice' if args.voice else ''}_{datetime.now():%Y%m%d_%H%M%S_%f}.json"
     (HERE / "results").mkdir(exist_ok=True)
     (HERE / "results" / name).write_text(
         json.dumps({"summary": summary, "calls": results}, indent=1, ensure_ascii=False))

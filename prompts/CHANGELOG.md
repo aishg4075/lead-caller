@@ -1,25 +1,42 @@
 # Prompt log
 
 Change one group of related things at a time, and write down why before running the evaluation.
-Model: gpt-6-luna. Development runs use 26 scripted calls, three times each (78 calls).
+Model: gpt-6-luna. Every prompt was run on the same 52 practice calls, three times each (156 calls), with the same code and the same scoring.
 
 | Version | What changed | Failure that led to it | Task success | Clean calls |
 |---|---|---|---|---|
-| v1 | Baseline | none | 100% | 61.5% (48/78) |
-| v2 | 25-word limit, no unasked course details, fee said once, short booking confirmation | Replies of up to 75 words after booking (16 calls), fee repeated (13 calls) | 100% | 76.9% (60/78) |
-| v3 | Reply fully in the caller's language, female Hindi forms, natural wording for the status question, firmer fee rule | Male verb forms (5), English in Hinglish calls (3), fee still repeated (5) | 100% | 83.3% (65/78) |
-| v4 | English callers get only English, accept short answers, save corrections, check earlier replies before saying the fee | Hinglish replies to English callers (10), repeated questions (2), repeated fee (2) | 100% | 100% (78/78) |
+| v1 | Baseline | none | 97.4% (152/156) | 57.7% (90/156) |
+| v2 | 25-word limit, no unasked course details, fee said once, short booking confirmation | Replies of up to 75 words after booking, fee repeated | 95.5% (149/156) | 70.5% (110/156) |
+| v3 | Reply fully in the caller's language, female Hindi forms, natural wording for the status question, firmer fee rule | Male verb forms, English in Hinglish calls, fee still repeated | 98.1% (153/156) | 75.6% (118/156) |
+| v4 | English callers get only English, accept short answers, save corrections, check earlier replies before saying the fee | Hinglish replies to English callers, repeated questions, repeated fee | 100% (156/156) | 59.6% (93/156) |
+| v5 | The prompt is told which language to speak and whether the fee was already said, answer worries before the next question, one question per reply, never pick a time for the caller | The v4 fee rule went too far: 60 of 156 calls were booked without the model saying the fee. "Weekend, after 10" was confirmed as Saturday at 10 | 100% (156/156) | 99.4% (155/156) |
 
-## Held-out calls, run once each with synthetic speech
+v5 was improved on these practice calls, so its score here is not a forecast. The unseen calls below are the fairer number.
 
-| Prompt | Calls | Task success | Clean calls | Median reply |
-|---|---|---|---|---|
-| v3 | 14 (`--split test`) | 14/14 | 11/14 | 2.35 s |
-| v4 | 12 new calls (`--split final`) | 12/12 | 12/12 | 2.06 s |
+## Unseen calls
 
-## Notes
+16 new calls were written before v5 was first run and used once, after v5 was final, with synthetic speech.
 
-- **Scoring change:** the first version of the clean-call score did not notice Hinglish replies to English callers. After adding that check, v1 to v3 were rescored from their saved transcripts. Their earlier scores were 66.7%, 84.6% and 94.9%.
-- The v3 held-out results had been read before v4 was written, so v4 was tested on 12 new calls written before its first run.
-- One v3 development run was thrown away because the internet connection dropped and 24 calls failed. The prompt was not changed before the rerun.
-- **Next to improve:** v4 sometimes asks for a budget without ever saying the fee, so some callers would book without knowing the price.
+| Prompt | Task success | Clean calls | Median reply |
+|---|---|---|---|
+| v5 | 16/16 | 15/16 | 2.0 s |
+
+The one call that was not clean: speech recognition heard "is hafte se" (from this week) as "is half tasy". The agent asked twice more, then booked correctly.
+
+## Code changes made with v5
+
+- The code decides whether the caller is speaking Hindi or English. When the prompt decided, it sometimes answered English callers in Hindi.
+- The code tracks whether the fee has been said, and adds it to the booking if the model forgot. The score still counts that as a fault of the prompt.
+- If a model request fails, the turn is forgotten so the caller can say it again.
+
+## Scoring changes
+
+Earlier scores in this log were too high, because the score missed some faults. It now also counts:
+
+- Hinglish or Hindi replies to English callers
+- bookings where the model never said the fee
+- caller questions that were not answered
+- two questions in one reply
+- numbers or days that neither the caller nor the fact sheet mentioned
+
+v4 was logged as 100% before the fee check existed. With it, v4 scores 59.6%. The 26 calls once held out for v3 and v4 are now practice calls, because their results had been read.

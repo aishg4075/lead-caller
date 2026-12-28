@@ -46,8 +46,8 @@ def test_booking_waits_for_every_detail(model):
     call = Call()
     assert call.respond("Yes") == agent.QUESTIONS["goal"][0]
     assert call.outcome is None and "early_booking" in call.guards and call.asking == "goal"
-    call.respond(SAID)
-    assert call.outcome == "booked"
+    assert call.respond(SAID).endswith(agent.FEE_NOTE[0])  # the model never said the fee
+    assert call.outcome == "booked" and "fee_added" in call.guards
 
 
 @pytest.mark.parametrize("text,hindi", [("Haan boliye", 1), ("हाँ, बोलिए", 1), ("Go on", 0), ("The main reason is work", 0)])
@@ -70,6 +70,36 @@ def test_opt_out_never_reaches_the_model(model, text):
     call.respond(text)
     assert call.outcome == "opted_out"
     assert providers.is_hindi(call.history[-1]["content"]) == providers.is_hindi(text)
+
+
+def test_fee_is_not_added_twice(model):
+    model += [turn(reply="The fee is ₹24,000. What is your budget?"), turn(action="book", reply="Booked.", slots=ALL)]
+    call = Call()
+    call.respond("Yes")
+    assert call.fee_said() and call.respond(SAID) == "Booked."
+
+
+def test_failed_turn_can_be_repeated(model):
+    call = Call()
+    with pytest.raises(IndexError):  # the stand-in model has nothing to say
+        call.respond("Yes")
+    model.append(turn(reply="Hello."))
+    assert call.respond("Yes") == "Hello."
+    assert call.turns == 1 and [m["role"] for m in call.history] == ["assistant", "user", "assistant"]
+
+
+@pytest.mark.parametrize("said, hindi", [
+    (["Yes, go ahead."], False),
+    (["Haan bolo."], True),
+    (["Haan bolo.", "Next month."], True),
+    (["Haan bolo.", "15000 max. Kuch discount milega?"], True),
+    (["Haan bolo.", "Sorry, can we talk in English please?"], False),
+    (["Yes, go ahead.", "मुझे Excel सीखना है।"], True),
+])
+def test_language_follows_the_caller(said, hindi):
+    call = Call()
+    call.history += [{"role": "user", "content": s} for s in said]
+    assert call.speaks_hindi() is hindi
 
 
 def test_two_silences_end_the_call(model):
@@ -164,15 +194,22 @@ def test_voice_run_scores_what_was_heard(model, monkeypatch):
 def test_speech_issues():
     sc = {"language": "hinglish"}
     def issues(*replies, asked=()):
-        return speech_issues(sc, [("haan", r) for r in replies], list(asked))
+        return speech_issues(sc, [("haan", r) for r in replies], list(asked), None)
     assert issues("Theek hai, aap kab start karna chahte hain?") == {}
     assert issues("hai " * 31) == {"long_reply": 1}
     assert issues("Theek hai. The course fee can be paid monthly.") == {"language_slip": 1}
     assert issues("Fee 24,000 hai.", "Fee ₹24,000 hai na.") == {"repeated_fee": 1}
     assert issues("Samajh gaya, theek hai.") == {"wrong_gender": 1}
     english = {"language": "english"}
-    assert speech_issues(english, [("Yes", "Thanks. When would you like to start?")], []) == {}
-    assert speech_issues(english, [("Yes", "Aap course kab shuru karna chahte hain?")], []) == {"language_slip": 1}
+    assert speech_issues(english, [("Yes", "Thanks. When would you like to start?")], [], None) == {}
+    assert speech_issues(english, [("Yes", "Aap course kab shuru karna chahte hain?")], [], None) == {"language_slip": 1}
+    asks = {"language": "english", "must_answer": [["job guarantee", "no job guarantee"]]}
+    assert speech_issues(asks, [("Is there a job guarantee?", "Yes, there is.")], [], None) == {"wrong_answer": 1}
+    assert speech_issues(english, [("Yes", "Is now fine? What is your goal?")], [], None) == {"two_questions": 1}
+    assert speech_issues(english, [("Yes", "It takes 12 weeks.")], [], None) == {"unsupported_number": 1}
+    assert speech_issues(english, [("Yes", "Booked, thank you.")], [], "booked") == {"fee_not_said": 1}
+    weekend = [("Weekend, any time after 10", "Booked for Saturday at 10. The fee is 24000.")]
+    assert speech_issues(english, weekend, [], "booked") == {"unsupported_day": 1}
     assert issues("Theek hai.", asked=["goal"]) == {"repeated_question": 1}
 
 
