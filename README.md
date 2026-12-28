@@ -4,11 +4,12 @@ A voice agent that qualifies leads for a course in Hindi, English or a mix, and 
 
 | Prompt | Task success | Clean calls |
 |---|---|---|
-| v1 | 100% | 66.7% |
-| v2 | 100% | 84.6% |
-| v3 | 100% | 94.9% |
+| v1 | 100% | 61.5% |
+| v2 | 100% | 76.9% |
+| v3 | 100% | 83.3% |
+| v4 | 100% | 100% |
 
-These are 26 scripted calls run three times each. On 14 held-out calls run once with synthetic speech, v3 completed all 14 cleanly, with a median reply time of 2.35 s. It has not been tested with real callers. The reasons for each prompt change are in [prompts/CHANGELOG.md](prompts/CHANGELOG.md).
+These are 26 scripted calls run three times each. On 12 new calls run once with synthetic speech, v4 completed all 12 cleanly, with a median reply time of 2.06 s. It has not been tested with real callers. The reasons for each prompt change are in [prompts/CHANGELOG.md](prompts/CHANGELOG.md).
 
 **Flow:** microphone → Sarvam speech-to-text → language model → checks in code → Sarvam text-to-speech → speaker
 
@@ -53,12 +54,12 @@ Each call is saved in `calls/`, which Git ignores because it can hold personal d
 python3 -m eval.run_eval --prompt v1
 ```
 
-This runs 26 scripted development calls and saves every transcript in `eval/results/`. A call passes only if it ends the right way and every expected detail is right. A call is *clean* only if it also sounds right: no reply over 30 words, no question asked twice, no fee repeated without reason, no switch to English for a Hindi caller, and no male verb forms for Asha.
+This runs 26 scripted development calls and saves every transcript in `eval/results/`. A call passes only if it ends the right way and every expected detail is right. A call is *clean* only if it also sounds right: no reply over 30 words, no question asked twice, no fee repeated without reason, no switch away from the caller's language, and no male verb forms for Asha.
 
 1. Run v1 and read the failed transcripts.
 2. Copy `prompts/v1.md` to `v2.md`, change one thing, and note the reason in `prompts/CHANGELOG.md`.
 3. Run it again. Repeat for v3.
-4. When the prompt is final, run the 14 held-out calls once with `--split test` and report that score as it is.
+4. When the prompt is final, write new held-out calls, run them once and report that score as it is. The `test` and `final` calls have already been used.
 
 Compare prompts only on the same model, and use `--repeat 3 --workers 8`: replies vary between runs of the same prompt, so one run is not enough to compare two versions.
 

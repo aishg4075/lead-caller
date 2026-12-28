@@ -170,6 +170,9 @@ def test_speech_issues():
     assert issues("Theek hai. The course fee can be paid monthly.") == {"language_slip": 1}
     assert issues("Fee 24,000 hai.", "Fee ₹24,000 hai na.") == {"repeated_fee": 1}
     assert issues("Samajh gaya, theek hai.") == {"wrong_gender": 1}
+    english = {"language": "english"}
+    assert speech_issues(english, [("Yes", "Thanks. When would you like to start?")], []) == {}
+    assert speech_issues(english, [("Yes", "Aap course kab shuru karna chahte hain?")], []) == {"language_slip": 1}
     assert issues("Theek hai.", asked=["goal"]) == {"repeated_question": 1}
 
 

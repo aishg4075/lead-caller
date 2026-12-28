@@ -8,12 +8,12 @@
   "run_at": "2026-12-28T14:22:20",
   "calls": 78,
   "task_success": 1.0,
-  "clean_calls": 0.667,
+  "clean_calls": 0.615,
   "calls_with_issue": {
    "long_reply": 16,
    "repeated_fee": 13,
-   "wrong_gender": 9,
-   "language_slip": 5
+   "language_slip": 10,
+   "wrong_gender": 9
   },
   "right_outcome": 1.0,
   "slot_accuracy": 1.0,
@@ -392,7 +392,8 @@
    "success": true,
    "clean": false,
    "issues": {
-    "long_reply": 1
+    "long_reply": 1,
+    "language_slip": 1
    },
    "slots_ok": {
     "goal": true,
@@ -4631,8 +4632,10 @@
    "expected": "booked",
    "outcome": "booked",
    "success": true,
-   "clean": true,
-   "issues": {},
+   "clean": false,
+   "issues": {
+    "language_slip": 1
+   },
    "slots_ok": {
     "goal": true,
     "status": true,
@@ -4809,8 +4812,10 @@
    "expected": "booked",
    "outcome": "booked",
    "success": true,
-   "clean": true,
-   "issues": {},
+   "clean": false,
+   "issues": {
+    "language_slip": 1
+   },
    "slots_ok": {
     "goal": true,
     "status": true,
@@ -4907,8 +4912,10 @@
    "expected": "booked",
    "outcome": "booked",
    "success": true,
-   "clean": true,
-   "issues": {},
+   "clean": false,
+   "issues": {
+    "language_slip": 1
+   },
    "slots_ok": {
     "goal": true,
     "status": true,
@@ -5005,8 +5012,10 @@
    "expected": "booked",
    "outcome": "booked",
    "success": true,
-   "clean": true,
-   "issues": {},
+   "clean": false,
+   "issues": {
+    "language_slip": 1
+   },
    "slots_ok": {
     "goal": true,
     "status": true,

@@ -49,7 +49,10 @@ def speech_issues(scenario: dict, turns: list[tuple[str, str]], asked_again: lis
         if "24000" in reply.replace(",", ""):
             found["repeated_fee"] += fee_said and not ASKS_FEE.search(said)
             fee_said = True
-        if scenario["language"] != "english":
+        if scenario["language"] == "english":
+            # The "are you there?" line after a silence is bilingual on purpose.
+            found["language_slip"] += bool(said) and (len(ROMAN_HINDI.findall(reply)) >= 2 or bool(re.search(r"[\u0900-\u097F]", reply)))
+        else:
             found["wrong_gender"] += bool(MALE_ASHA.search(reply))
             found["language_slip"] += any(
                 len(s.split()) >= 5 and not re.search(r"[\u0900-\u097F]", s) and not ROMAN_HINDI.search(s)
@@ -125,7 +128,7 @@ def summarise(results: list[dict]) -> dict:
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--prompt", default=config.PROMPT_VERSION)
-    ap.add_argument("--split", choices=["dev", "test"], default="dev")
+    ap.add_argument("--split", choices=["dev", "test", "final"], default="dev")
     ap.add_argument("--only", help="comma-separated scenario ids")
     ap.add_argument("--voice", action="store_true", help="send the caller's lines through real speech")
     ap.add_argument("--repeat", type=int, default=1, help="run every call this many times")

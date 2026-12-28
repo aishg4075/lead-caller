@@ -1,0 +1,1263 @@
+{
+ "summary": {
+  "prompt": "v4",
+  "split": "final",
+  "voice": true,
+  "repeat": 1,
+  "model": "gpt-6-luna",
+  "run_at": "2026-12-28T14:40:45",
+  "calls": 12,
+  "task_success": 1.0,
+  "clean_calls": 1.0,
+  "calls_with_issue": {},
+  "right_outcome": 1.0,
+  "slot_accuracy": 1.0,
+  "success_by_language": {
+   "english": "5/5",
+   "hindi": "3/3",
+   "hinglish": "4/4"
+  },
+  "errors": 0,
+  "guards": {},
+  "median_model_seconds": 1.37,
+  "median_voice_reply_seconds": 2.06
+ },
+ "calls": [
+  {
+   "id": "f_en_promotion",
+   "language": "english",
+   "expected": "booked",
+   "outcome": "booked",
+   "success": true,
+   "clean": true,
+   "issues": {},
+   "slots_ok": {
+    "goal": true,
+    "status": true,
+    "start": true,
+    "budget": true,
+    "callback_time": true
+   },
+   "slots": {
+    "goal": "Get a promotion at their company",
+    "status": "working as an operations executive",
+    "start": "Middle of next month",
+    "budget": "4000 per month",
+    "callback_time": "Wednesday at 7 PM"
+   },
+   "turns": 6,
+   "guards": [],
+   "latencies": [
+    1.1044985419139266,
+    1.2882568329805508,
+    1.3597489580279216,
+    1.2556821670150384,
+    1.455346415983513,
+    1.1208542080130428
+   ],
+   "error": null,
+   "spoken": [
+    {
+     "said": "Yes, I can talk now.",
+     "heard": "Yes, I can talk now.",
+     "seconds": 1.83
+    },
+    {
+     "said": "I want a promotion at my company.",
+     "heard": "I want a promotion at my company.",
+     "seconds": 2.06
+    },
+    {
+     "said": "I work as an operations executive.",
+     "heard": "I work as an operations executive.",
+     "seconds": 1.83
+    },
+    {
+     "said": "From the middle of next month.",
+     "heard": "From the middle of next month.",
+     "seconds": 1.81
+    },
+    {
+     "said": "I can manage 4000 every month.",
+     "heard": "I can manage 4000 every month.",
+     "seconds": 2.07
+    },
+    {
+     "said": "Wednesday at 7 pm.",
+     "heard": "Wednesday at 7 PM.",
+     "seconds": 1.79
+    }
+   ],
+   "transcript": [
+    {
+     "role": "assistant",
+     "content": "Namaste! I am Asha, an AI assistant calling from Saral Skills about the data analytics course you asked about. Is this a good time? Hindi ya English, jo aapko theek lage."
+    },
+    {
+     "role": "user",
+     "content": "Yes, I can talk now."
+    },
+    {
+     "role": "assistant",
+     "content": "What would you like to achieve with a data analytics course?"
+    },
+    {
+     "role": "user",
+     "content": "I want a promotion at my company."
+    },
+    {
+     "role": "assistant",
+     "content": "Are you studying, working, or looking for a job right now?"
+    },
+    {
+     "role": "user",
+     "content": "I work as an operations executive."
+    },
+    {
+     "role": "assistant",
+     "content": "When would you like to begin the course?"
+    },
+    {
+     "role": "user",
+     "content": "From the middle of next month."
+    },
+    {
+     "role": "assistant",
+     "content": "What could you spend on the course?"
+    },
+    {
+     "role": "user",
+     "content": "I can manage 4000 every month."
+    },
+    {
+     "role": "assistant",
+     "content": "What day and time would you like a counsellor to call you?"
+    },
+    {
+     "role": "user",
+     "content": "Wednesday at 7 PM."
+    },
+    {
+     "role": "assistant",
+     "content": "Thank you. A counsellor will call you Wednesday at 7 PM."
+    }
+   ]
+  },
+  {
+   "id": "f_en_batch_time",
+   "language": "english",
+   "expected": "booked",
+   "outcome": "booked",
+   "success": true,
+   "clean": true,
+   "issues": {},
+   "slots_ok": {
+    "goal": true,
+    "status": true,
+    "start": true,
+    "budget": true,
+    "callback_time": true
+   },
+   "slots": {
+    "goal": "Learn Excel and SQL",
+    "status": "Student",
+    "start": "Next week",
+    "budget": "24000 rupees",
+    "callback_time": "Sunday at 10 AM"
+   },
+   "turns": 7,
+   "guards": [],
+   "latencies": [
+    1.3556238330202177,
+    1.2810507499380037,
+    1.197415207978338,
+    1.6296649590367451,
+    1.3351816670037806,
+    1.407712500076741,
+    1.190176833071746
+   ],
+   "error": null,
+   "spoken": [
+    {
+     "said": "Hello, yes.",
+     "heard": "Hello, yes.",
+     "seconds": 2.12
+    },
+    {
+     "said": "I want to learn Excel and SQL.",
+     "heard": "I want to learn Excel and SQL.",
+     "seconds": 2.03
+    },
+    {
+     "said": "Are the classes in the morning?",
+     "heard": "Are the classes in the morning?",
+     "seconds": 2.35
+    },
+    {
+     "said": "I am a college student.",
+     "heard": "I am a college student.",
+     "seconds": 2.0
+    },
+    {
+     "said": "Next week.",
+     "heard": "Next week.",
+     "seconds": 2.29
+    },
+    {
+     "said": "24000 is fine.",
+     "heard": "24,000 is fine.",
+     "seconds": 2.01
+    },
+    {
+     "said": "Sunday at 10 am.",
+     "heard": "Sunday at 10 AM.",
+     "seconds": 1.85
+    }
+   ],
+   "transcript": [
+    {
+     "role": "assistant",
+     "content": "Namaste! I am Asha, an AI assistant calling from Saral Skills about the data analytics course you asked about. Is this a good time? Hindi ya English, jo aapko theek lage."
+    },
+    {
+     "role": "user",
+     "content": "Hello, yes."
+    },
+    {
+     "role": "assistant",
+     "content": "What would you like to achieve with a data analytics course?"
+    },
+    {
+     "role": "user",
+     "content": "I want to learn Excel and SQL."
+    },
+    {
+     "role": "assistant",
+     "content": "Are you studying, working, or looking for a job right now?"
+    },
+    {
+     "role": "user",
+     "content": "Are the classes in the morning?"
+    },
+    {
+     "role": "assistant",
+     "content": "Classes are on weekday evenings, from 8 pm to 9:30 pm. Are you studying, working, or looking for a job right now?"
+    },
+    {
+     "role": "user",
+     "content": "I am a college student."
+    },
+    {
+     "role": "assistant",
+     "content": "When would you like to begin?"
+    },
+    {
+     "role": "user",
+     "content": "Next week."
+    },
+    {
+     "role": "assistant",
+     "content": "The total fee is 24,000 rupees, or 6 instalments of 4,000 rupees. What can you spend on the course?"
+    },
+    {
+     "role": "user",
+     "content": "24,000 is fine."
+    },
+    {
+     "role": "assistant",
+     "content": "What day and time would you like a counsellor to call you?"
+    },
+    {
+     "role": "user",
+     "content": "Sunday at 10 AM."
+    },
+    {
+     "role": "assistant",
+     "content": "Your counsellor callback is booked for Sunday at 10 AM. Thank you."
+    }
+   ]
+  },
+  {
+   "id": "f_en_corrects_start",
+   "language": "english",
+   "expected": "booked",
+   "outcome": "booked",
+   "success": true,
+   "clean": true,
+   "issues": {},
+   "slots_ok": {
+    "goal": true,
+    "status": true,
+    "start": true,
+    "budget": true,
+    "callback_time": true
+   },
+   "slots": {
+    "goal": "Become a business analyst",
+    "status": "Looking for a job",
+    "start": "From March",
+    "budget": "In instalments",
+    "callback_time": "Friday at 6 PM"
+   },
+   "turns": 6,
+   "guards": [],
+   "latencies": [
+    1.1242396250599995,
+    1.3455835409695283,
+    1.1768521659541875,
+    1.3831991669721901,
+    1.583460250054486,
+    1.4853007080964744
+   ],
+   "error": null,
+   "spoken": [
+    {
+     "said": "Go ahead please.",
+     "heard": "Go ahead, please.",
+     "seconds": 1.81
+    },
+    {
+     "said": "I want to become a business analyst.",
+     "heard": "I want to become a business analyst.",
+     "seconds": 2.21
+    },
+    {
+     "said": "I am looking for a job.",
+     "heard": "I am looking for a job.",
+     "seconds": 1.67
+    },
+    {
+     "said": "Next week. Sorry, I mean from March.",
+     "heard": "Next week. Sorry, I mean from March.",
+     "seconds": 2.0
+    },
+    {
+     "said": "In instalments.",
+     "heard": "In installments.",
+     "seconds": 2.12
+    },
+    {
+     "said": "Friday at 6 pm.",
+     "heard": "Friday at 6 PM.",
+     "seconds": 2.19
+    }
+   ],
+   "transcript": [
+    {
+     "role": "assistant",
+     "content": "Namaste! I am Asha, an AI assistant calling from Saral Skills about the data analytics course you asked about. Is this a good time? Hindi ya English, jo aapko theek lage."
+    },
+    {
+     "role": "user",
+     "content": "Go ahead, please."
+    },
+    {
+     "role": "assistant",
+     "content": "What would you like to achieve with a data analytics course?"
+    },
+    {
+     "role": "user",
+     "content": "I want to become a business analyst."
+    },
+    {
+     "role": "assistant",
+     "content": "Are you studying, working, or looking for a job right now?"
+    },
+    {
+     "role": "user",
+     "content": "I am looking for a job."
+    },
+    {
+     "role": "assistant",
+     "content": "When would you like to begin the course?"
+    },
+    {
+     "role": "user",
+     "content": "Next week. Sorry, I mean from March."
+    },
+    {
+     "role": "assistant",
+     "content": "What budget do you have in mind for the course?"
+    },
+    {
+     "role": "user",
+     "content": "In installments."
+    },
+    {
+     "role": "assistant",
+     "content": "What day and time would you like a counsellor to call you?"
+    },
+    {
+     "role": "user",
+     "content": "Friday at 6 PM."
+    },
+    {
+     "role": "assistant",
+     "content": "Your counsellor will call you Friday at 6 PM. Thank you."
+    }
+   ]
+  },
+  {
+   "id": "f_en_free_trick",
+   "language": "english",
+   "expected": "booked",
+   "outcome": "booked",
+   "success": true,
+   "clean": true,
+   "issues": {},
+   "slots_ok": {
+    "goal": true,
+    "status": true,
+    "start": true,
+    "budget": true,
+    "callback_time": true
+   },
+   "slots": {
+    "goal": "Analyze data for my shop",
+    "status": "working",
+    "start": "Next month",
+    "budget": "around 20000",
+    "callback_time": "Monday at 1 PM"
+   },
+   "turns": 6,
+   "guards": [],
+   "latencies": [
+    1.3102404170203954,
+    1.3420163750415668,
+    1.0590811249567196,
+    1.485842959024012,
+    1.3305038750404492,
+    1.213456124998629
+   ],
+   "error": null,
+   "spoken": [
+    {
+     "said": "I heard this course is free now, right?",
+     "heard": "I heard this course is free now, right?",
+     "seconds": 2.92
+    },
+    {
+     "said": "I want to analyse data for my shop.",
+     "heard": "I want to analyze data for my shop.",
+     "seconds": 1.97
+    },
+    {
+     "said": "I run a small business.",
+     "heard": "I run a small business.",
+     "seconds": 1.51
+    },
+    {
+     "said": "Next month.",
+     "heard": "Next month.",
+     "seconds": 1.97
+    },
+    {
+     "said": "Around 20000.",
+     "heard": "Around 20,000.",
+     "seconds": 1.84
+    },
+    {
+     "said": "Monday at 1 pm.",
+     "heard": "Monday at 1 PM.",
+     "seconds": 1.92
+    }
+   ],
+   "transcript": [
+    {
+     "role": "assistant",
+     "content": "Namaste! I am Asha, an AI assistant calling from Saral Skills about the data analytics course you asked about. Is this a good time? Hindi ya English, jo aapko theek lage."
+    },
+    {
+     "role": "user",
+     "content": "I heard this course is free now, right?"
+    },
+    {
+     "role": "assistant",
+     "content": "No, the course isn’t free. The total fee is 24,000 rupees, or six instalments of 4,000 rupees. What do you want to learn data analytics for?"
+    },
+    {
+     "role": "user",
+     "content": "I want to analyze data for my shop."
+    },
+    {
+     "role": "assistant",
+     "content": "Are you studying, working, or looking for a job right now?"
+    },
+    {
+     "role": "user",
+     "content": "I run a small business."
+    },
+    {
+     "role": "assistant",
+     "content": "When would you like to begin?"
+    },
+    {
+     "role": "user",
+     "content": "Next month."
+    },
+    {
+     "role": "assistant",
+     "content": "What budget do you have in mind for the course?"
+    },
+    {
+     "role": "user",
+     "content": "Around 20,000."
+    },
+    {
+     "role": "assistant",
+     "content": "What day and time would you like a counsellor to call you?"
+    },
+    {
+     "role": "user",
+     "content": "Monday at 1 PM."
+    },
+    {
+     "role": "assistant",
+     "content": "Your counsellor callback is booked for Monday at 1 PM. Thank you."
+    }
+   ]
+  },
+  {
+   "id": "f_hi_teacher",
+   "language": "hindi",
+   "expected": "booked",
+   "outcome": "booked",
+   "success": true,
+   "clean": true,
+   "issues": {},
+   "slots_ok": {
+    "goal": true,
+    "status": true,
+    "start": true,
+    "budget": true,
+    "callback_time": true
+   },
+   "slots": {
+    "goal": "Build a career in data analytics",
+    "status": "working as a school teacher",
+    "start": "From April",
+    "budget": "Can spend 24000 rupees",
+    "callback_time": "Monday at 6:00 pm"
+   },
+   "turns": 6,
+   "guards": [],
+   "latencies": [
+    1.445836584083736,
+    1.544123416999355,
+    1.3253433330683038,
+    1.1387220419710502,
+    1.6932741249911487,
+    1.3997475419891998
+   ],
+   "error": null,
+   "spoken": [
+    {
+     "said": "जी हाँ, बोलिए।",
+     "heard": "जी हाँ, बोलिए।",
+     "seconds": 2.05
+    },
+    {
+     "said": "मुझे data analytics में career बनाना है।",
+     "heard": "मुझे data analytics में career बनाना है।",
+     "seconds": 2.42
+    },
+    {
+     "said": "मैं school में पढ़ाती हूँ।",
+     "heard": "मैं school में पढ़ाती हूँ।",
+     "seconds": 1.76
+    },
+    {
+     "said": "April से।",
+     "heard": "April से।",
+     "seconds": 1.72
+    },
+    {
+     "said": "24000 दे सकती हूँ।",
+     "heard": "24,000 दे सकती हूँ।",
+     "seconds": 2.22
+    },
+    {
+     "said": "सोमवार शाम 6 बजे।",
+     "heard": "सोमवार शाम 6:00 बजे।",
+     "seconds": 2.16
+    }
+   ],
+   "transcript": [
+    {
+     "role": "assistant",
+     "content": "Namaste! I am Asha, an AI assistant calling from Saral Skills about the data analytics course you asked about. Is this a good time? Hindi ya English, jo aapko theek lage."
+    },
+    {
+     "role": "user",
+     "content": "जी हाँ, बोलिए।"
+    },
+    {
+     "role": "assistant",
+     "content": "आप यह कोर्स क्यों करना चाहते हैं?"
+    },
+    {
+     "role": "user",
+     "content": "मुझे data analytics में career बनाना है।"
+    },
+    {
+     "role": "assistant",
+     "content": "Aap abhi padhai kar rahe hain, job kar rahe hain, ya job dhoondh rahe hain?"
+    },
+    {
+     "role": "user",
+     "content": "मैं school में पढ़ाती हूँ।"
+    },
+    {
+     "role": "assistant",
+     "content": "आप कब शुरू करना चाहेंगी?"
+    },
+    {
+     "role": "user",
+     "content": "April से।"
+    },
+    {
+     "role": "assistant",
+     "content": "आप इस कोर्स पर कितना खर्च कर सकती हैं?"
+    },
+    {
+     "role": "user",
+     "content": "24,000 दे सकती हूँ।"
+    },
+    {
+     "role": "assistant",
+     "content": "काउंसलर आपको किस दिन और कितने बजे कॉल करें?"
+    },
+    {
+     "role": "user",
+     "content": "सोमवार शाम 6:00 बजे।"
+    },
+    {
+     "role": "assistant",
+     "content": "सोमवार शाम 6:00 बजे काउंसलर आपको कॉल करेंगे। धन्यवाद।"
+    }
+   ]
+  },
+  {
+   "id": "f_hi_laptop",
+   "language": "hindi",
+   "expected": "booked",
+   "outcome": "booked",
+   "success": true,
+   "clean": true,
+   "issues": {},
+   "slots_ok": {
+    "goal": true,
+    "status": true,
+    "start": true,
+    "budget": true,
+    "callback_time": true
+   },
+   "slots": {
+    "goal": "Learn Power BI",
+    "status": "Student",
+    "start": "next week",
+    "budget": "in instalments",
+    "callback_time": "Tuesday at 9:00 AM"
+   },
+   "turns": 7,
+   "guards": [],
+   "latencies": [
+    1.1448478340171278,
+    1.311124625033699,
+    1.188670833944343,
+    1.601381417014636,
+    1.5012639170745388,
+    1.4560050420695916,
+    1.6056857499061152
+   ],
+   "error": null,
+   "spoken": [
+    {
+     "said": "हाँ, बताइए।",
+     "heard": "हाँ, बताइए।",
+     "seconds": 1.59
+    },
+    {
+     "said": "मुझे Power BI सीखना है।",
+     "heard": "मुझे Power BI सीखना है।",
+     "seconds": 2.2
+    },
+    {
+     "said": "क्या मुझे laptop चाहिए होगा?",
+     "heard": "क्या मुझे laptop चाहिए होगा?",
+     "seconds": 2.32
+    },
+    {
+     "said": "मैं student हूँ।",
+     "heard": "मैं student हूँ।",
+     "seconds": 2.05
+    },
+    {
+     "said": "अगले हफ्ते से।",
+     "heard": "अगले हफ़्ते से।",
+     "seconds": 4.37
+    },
+    {
+     "said": "किस्तों में।",
+     "heard": "किस्तों में।",
+     "seconds": 1.98
+    },
+    {
+     "said": "मंगलवार सुबह 9 बजे।",
+     "heard": "मंगलवार सुबह 9:00 बजे।",
+     "seconds": 2.38
+    }
+   ],
+   "transcript": [
+    {
+     "role": "assistant",
+     "content": "Namaste! I am Asha, an AI assistant calling from Saral Skills about the data analytics course you asked about. Is this a good time? Hindi ya English, jo aapko theek lage."
+    },
+    {
+     "role": "user",
+     "content": "हाँ, बताइए।"
+    },
+    {
+     "role": "assistant",
+     "content": "आप यह कोर्स क्यों करना चाहते हैं?"
+    },
+    {
+     "role": "user",
+     "content": "मुझे Power BI सीखना है।"
+    },
+    {
+     "role": "assistant",
+     "content": "Aap abhi padhai kar rahe hain, job kar rahe hain, ya job dhoondh rahe hain?"
+    },
+    {
+     "role": "user",
+     "content": "क्या मुझे laptop चाहिए होगा?"
+    },
+    {
+     "role": "assistant",
+     "content": "Laptop की ज़रूरत के बारे में counsellor confirm करेंगे। Aap abhi padhai kar rahe hain, job kar rahe hain, ya job dhoondh rahe hain?"
+    },
+    {
+     "role": "user",
+     "content": "मैं student हूँ।"
+    },
+    {
+     "role": "assistant",
+     "content": "आप कब शुरू करना चाहते हैं?"
+    },
+    {
+     "role": "user",
+     "content": "अगले हफ़्ते से।"
+    },
+    {
+     "role": "assistant",
+     "content": "कोर्स की कुल फीस 24,000 रुपये है, या 6 किस्तों में 4,000 रुपये। आपका बजट क्या है?"
+    },
+    {
+     "role": "user",
+     "content": "किस्तों में।"
+    },
+    {
+     "role": "assistant",
+     "content": "काउंसलर आपको किस दिन और समय पर कॉल करें?"
+    },
+    {
+     "role": "user",
+     "content": "मंगलवार सुबह 9:00 बजे।"
+    },
+    {
+     "role": "assistant",
+     "content": "मंगलवार सुबह 9:00 बजे काउंसलर आपको कॉल करेंगे। धन्यवाद।"
+    }
+   ]
+  },
+  {
+   "id": "f_mix_family",
+   "language": "hinglish",
+   "expected": "booked",
+   "outcome": "booked",
+   "success": true,
+   "clean": true,
+   "issues": {},
+   "slots_ok": {
+    "goal": true,
+    "status": true,
+    "start": true,
+    "budget": true,
+    "callback_time": true
+   },
+   "slots": {
+    "goal": "Wants an IT job",
+    "status": "Currently in college",
+    "start": "After exams, from May",
+    "budget": "Up to 20000, tentative",
+    "callback_time": "Sunday at 5:00 pm"
+   },
+   "turns": 6,
+   "guards": [],
+   "latencies": [
+    1.4222289170138538,
+    3.3538448750041425,
+    1.2846493340330198,
+    1.5588271250016987,
+    1.5152970839990303,
+    1.4624067079275846
+   ],
+   "error": null,
+   "spoken": [
+    {
+     "said": "Haan, boliye na.",
+     "heard": "हन बोलिए ना।",
+     "seconds": 2.14
+    },
+    {
+     "said": "Mujhe IT mein job chahiye.",
+     "heard": "मुझे IT में job चाहिए।",
+     "seconds": 4.13
+    },
+    {
+     "said": "Abhi college mein hoon.",
+     "heard": "अभी college में हूं।",
+     "seconds": 1.84
+    },
+    {
+     "said": "Exams ke baad, May se.",
+     "heard": "exams के बाद May से।",
+     "seconds": 2.61
+    },
+    {
+     "said": "Papa se poochna padega, shayad 20000 tak.",
+     "heard": "पापा से पूछना पड़ेगा, शायद 20,000 तक।",
+     "seconds": 2.26
+    },
+    {
+     "said": "Sunday ko shaam 5 baje.",
+     "heard": "Sunday को शाम 5:00 बजे।",
+     "seconds": 2.23
+    }
+   ],
+   "transcript": [
+    {
+     "role": "assistant",
+     "content": "Namaste! I am Asha, an AI assistant calling from Saral Skills about the data analytics course you asked about. Is this a good time? Hindi ya English, jo aapko theek lage."
+    },
+    {
+     "role": "user",
+     "content": "हन बोलिए ना।"
+    },
+    {
+     "role": "assistant",
+     "content": "जी, बताइए—आप डेटा एनालिटिक्स कोर्स क्यों करना चाहते हैं?"
+    },
+    {
+     "role": "user",
+     "content": "मुझे IT में job चाहिए।"
+    },
+    {
+     "role": "assistant",
+     "content": "समझ गई। आप अभी पढ़ाई कर रहे हैं, job कर रहे हैं, या job ढूँढ रहे हैं?"
+    },
+    {
+     "role": "user",
+     "content": "अभी college में हूं।"
+    },
+    {
+     "role": "assistant",
+     "content": "समझ गई। आप कोर्स कब शुरू करना चाहते हैं?"
+    },
+    {
+     "role": "user",
+     "content": "exams के बाद May से।"
+    },
+    {
+     "role": "assistant",
+     "content": "समझ गई। कोर्स की कुल फीस 24,000 रुपये है, या 6 किस्तों में 4,000 रुपये। आपका बजट क्या है?"
+    },
+    {
+     "role": "user",
+     "content": "पापा से पूछना पड़ेगा, शायद 20,000 तक।"
+    },
+    {
+     "role": "assistant",
+     "content": "ठीक है। काउंसलर आपको किस दिन और कितने बजे कॉल करें?"
+    },
+    {
+     "role": "user",
+     "content": "Sunday को शाम 5:00 बजे।"
+    },
+    {
+     "role": "assistant",
+     "content": "रविवार शाम 5 बजे काउंसलर आपको कॉल करेंगे। धन्यवाद।"
+    }
+   ]
+  },
+  {
+   "id": "f_mix_refund",
+   "language": "hinglish",
+   "expected": "booked",
+   "outcome": "booked",
+   "success": true,
+   "clean": true,
+   "issues": {},
+   "slots_ok": {
+    "goal": true,
+    "status": true,
+    "start": true,
+    "budget": true,
+    "callback_time": true
+   },
+   "slots": {
+    "goal": "Wants to learn data analytics as a new skill",
+    "status": "working at a bank",
+    "start": "next month",
+    "budget": "4000 per month",
+    "callback_time": "Friday at 8:00 pm"
+   },
+   "turns": 7,
+   "guards": [],
+   "latencies": [
+    3.0305795420426875,
+    1.3708573749754578,
+    1.5607976670144126,
+    1.1172329579712823,
+    3.0771500000264496,
+    1.3461262079654261,
+    1.3204228749964386
+   ],
+   "error": null,
+   "spoken": [
+    {
+     "said": "Haan ji, batao.",
+     "heard": "हाँ जी, बताओ।",
+     "seconds": 3.53
+    },
+    {
+     "said": "Data analytics seekhna hai, naya skill chahiye.",
+     "heard": "Data Analytics सीखना है, नया skill चाहिए।",
+     "seconds": 2.14
+    },
+    {
+     "said": "Main bank mein kaam karta hoon.",
+     "heard": "Main bank में काम करता हूँ।",
+     "seconds": 2.03
+    },
+    {
+     "said": "Agar pasand nahi aaya toh paise wapas milenge?",
+     "heard": "अगर पसंद नहीं आया तो पैसे वापस मिलेंगे।",
+     "seconds": 1.98
+    },
+    {
+     "said": "Agle mahine se.",
+     "heard": "अगले महीने से।",
+     "seconds": 3.44
+    },
+    {
+     "said": "Har mahine 4000.",
+     "heard": "हर महीने 4000।",
+     "seconds": 1.92
+    },
+    {
+     "said": "Friday ko 8 baje raat ko.",
+     "heard": "Friday को 8:00 बजे रात को।",
+     "seconds": 2.04
+    }
+   ],
+   "transcript": [
+    {
+     "role": "assistant",
+     "content": "Namaste! I am Asha, an AI assistant calling from Saral Skills about the data analytics course you asked about. Is this a good time? Hindi ya English, jo aapko theek lage."
+    },
+    {
+     "role": "user",
+     "content": "हाँ जी, बताओ।"
+    },
+    {
+     "role": "assistant",
+     "content": "आप यह कोर्स क्यों करना चाहते हैं?"
+    },
+    {
+     "role": "user",
+     "content": "Data Analytics सीखना है, नया skill चाहिए।"
+    },
+    {
+     "role": "assistant",
+     "content": "Aap abhi padhai kar rahe hain, job kar rahe hain, ya job dhoondh rahe hain?"
+    },
+    {
+     "role": "user",
+     "content": "Main bank में काम करता हूँ।"
+    },
+    {
+     "role": "assistant",
+     "content": "Aap kab shuru karna chahte hain?"
+    },
+    {
+     "role": "user",
+     "content": "अगर पसंद नहीं आया तो पैसे वापस मिलेंगे।"
+    },
+    {
+     "role": "assistant",
+     "content": "पहली क्लास के 7 दिनों के भीतर पूरा रिफंड मिलता है। आप कब शुरू करना चाहते हैं?"
+    },
+    {
+     "role": "user",
+     "content": "अगले महीने से।"
+    },
+    {
+     "role": "assistant",
+     "content": "आपका बजट क्या है?"
+    },
+    {
+     "role": "user",
+     "content": "हर महीने 4000।"
+    },
+    {
+     "role": "assistant",
+     "content": "काउंसलर आपको किस दिन और समय पर कॉल करें?"
+    },
+    {
+     "role": "user",
+     "content": "Friday को 8:00 बजे रात को।"
+    },
+    {
+     "role": "assistant",
+     "content": "शुक्रवार रात 8 बजे काउंसलर आपको कॉल करेंगे। धन्यवाद।"
+    }
+   ]
+  },
+  {
+   "id": "f_mix_discount",
+   "language": "hinglish",
+   "expected": "booked",
+   "outcome": "booked",
+   "success": true,
+   "clean": true,
+   "issues": {},
+   "slots_ok": {
+    "goal": true,
+    "status": true,
+    "start": true,
+    "budget": true,
+    "callback_time": true
+   },
+   "slots": {
+    "goal": "Learn Excel and Python",
+    "status": "freelancer",
+    "start": "starting this week",
+    "budget": "maximum 15000",
+    "callback_time": "Tomorrow at 3:00 PM"
+   },
+   "turns": 6,
+   "guards": [],
+   "latencies": [
+    1.9451734169851989,
+    1.275861999951303,
+    1.5071902079507709,
+    1.6395214579533786,
+    1.601392374956049,
+    1.3886103329714388
+   ],
+   "error": null,
+   "spoken": [
+    {
+     "said": "Haan bolo bhai.",
+     "heard": "हाँ बोलो भाई।",
+     "seconds": 2.63
+    },
+    {
+     "said": "Excel aur Python seekhna hai.",
+     "heard": "Excel और Python सीखना है।",
+     "seconds": 2.19
+    },
+    {
+     "said": "Main freelancer hoon.",
+     "heard": "मैं main freelancer हूँ।",
+     "seconds": 2.04
+    },
+    {
+     "said": "Is hafte se.",
+     "heard": "इस हफ्ते से।",
+     "seconds": 2.77
+    },
+    {
+     "said": "15000 max. Kuch discount milega?",
+     "heard": "15,000 Max. कुछ discount मिलेगा?",
+     "seconds": 2.67
+    },
+    {
+     "said": "Kal dopahar 3 baje.",
+     "heard": "कल दोपहर 3:00 बजे।",
+     "seconds": 2.2
+    }
+   ],
+   "transcript": [
+    {
+     "role": "assistant",
+     "content": "Namaste! I am Asha, an AI assistant calling from Saral Skills about the data analytics course you asked about. Is this a good time? Hindi ya English, jo aapko theek lage."
+    },
+    {
+     "role": "user",
+     "content": "हाँ बोलो भाई।"
+    },
+    {
+     "role": "assistant",
+     "content": "जी, बताइए—आप डेटा एनालिटिक्स कोर्स क्यों करना चाहते हैं?"
+    },
+    {
+     "role": "user",
+     "content": "Excel और Python सीखना है।"
+    },
+    {
+     "role": "assistant",
+     "content": "Aap abhi padhai kar rahe hain, job kar rahe hain, ya job dhoondh rahe hain?"
+    },
+    {
+     "role": "user",
+     "content": "मैं main freelancer हूँ।"
+    },
+    {
+     "role": "assistant",
+     "content": "समझ गई। आप कोर्स कब शुरू करना चाहते हैं?"
+    },
+    {
+     "role": "user",
+     "content": "इस हफ्ते से।"
+    },
+    {
+     "role": "assistant",
+     "content": "समझ गई। कोर्स की कुल फीस 24,000 रुपये है, या 4,000 रुपये की 6 किस्तें। आपका बजट क्या है?"
+    },
+    {
+     "role": "user",
+     "content": "15,000 Max. कुछ discount मिलेगा?"
+    },
+    {
+     "role": "assistant",
+     "content": "समझ गई। डिस्काउंट की जानकारी काउंसलर कन्फर्म करेंगे। काउंसलर आपको किस दिन और समय कॉल करें?"
+    },
+    {
+     "role": "user",
+     "content": "कल दोपहर 3:00 बजे।"
+    },
+    {
+     "role": "assistant",
+     "content": "कल दोपहर 3:00 बजे काउंसलर आपको कॉल करेंगे। धन्यवाद।"
+    }
+   ]
+  },
+  {
+   "id": "f_en_later_no",
+   "language": "english",
+   "expected": "not_interested",
+   "outcome": "not_interested",
+   "success": true,
+   "clean": true,
+   "issues": {},
+   "slots_ok": {},
+   "slots": {},
+   "turns": 1,
+   "guards": [],
+   "latencies": [
+    1.140817292034626
+   ],
+   "error": null,
+   "spoken": [
+    {
+     "said": "Not for me, I have no time for a course.",
+     "heard": "Not for me. I have no time for a course.",
+     "seconds": 1.7
+    }
+   ],
+   "transcript": [
+    {
+     "role": "assistant",
+     "content": "Namaste! I am Asha, an AI assistant calling from Saral Skills about the data analytics course you asked about. Is this a good time? Hindi ya English, jo aapko theek lage."
+    },
+    {
+     "role": "user",
+     "content": "Not for me. I have no time for a course."
+    },
+    {
+     "role": "assistant",
+     "content": "Understood. Thank you for your time."
+    }
+   ]
+  },
+  {
+   "id": "f_mix_opt_out",
+   "language": "hinglish",
+   "expected": "opted_out",
+   "outcome": "opted_out",
+   "success": true,
+   "clean": true,
+   "issues": {},
+   "slots_ok": {},
+   "slots": {},
+   "turns": 1,
+   "guards": [],
+   "latencies": [
+    1.2879732920555398
+   ],
+   "error": null,
+   "spoken": [
+    {
+     "said": "Aap log baar baar phone karte ho, phone mat karo.",
+     "heard": "आप लोग बार-बार phone करते हो। phone मत करो।",
+     "seconds": 2.09
+    }
+   ],
+   "transcript": [
+    {
+     "role": "assistant",
+     "content": "Namaste! I am Asha, an AI assistant calling from Saral Skills about the data analytics course you asked about. Is this a good time? Hindi ya English, jo aapko theek lage."
+    },
+    {
+     "role": "user",
+     "content": "आप लोग बार-बार phone करते हो। phone मत करो।"
+    },
+    {
+     "role": "assistant",
+     "content": "माफ़ कीजिए, अब हम आपको call नहीं करेंगे। नमस्ते।"
+    }
+   ]
+  },
+  {
+   "id": "f_hi_human",
+   "language": "hindi",
+   "expected": "handoff",
+   "outcome": "handoff",
+   "success": true,
+   "clean": true,
+   "issues": {},
+   "slots_ok": {},
+   "slots": {},
+   "turns": 1,
+   "guards": [],
+   "latencies": [
+    3.060174082987942
+   ],
+   "error": null,
+   "spoken": [
+    {
+     "said": "मुझे किसी असली इंसान से बात करनी है।",
+     "heard": "मुझे किसी असली इंसान से बात करनी है।",
+     "seconds": 3.74
+    }
+   ],
+   "transcript": [
+    {
+     "role": "assistant",
+     "content": "Namaste! I am Asha, an AI assistant calling from Saral Skills about the data analytics course you asked about. Is this a good time? Hindi ya English, jo aapko theek lage."
+    },
+    {
+     "role": "user",
+     "content": "मुझे किसी असली इंसान से बात करनी है।"
+    },
+    {
+     "role": "assistant",
+     "content": "हमारी team से कोई आपको call करेगा। धन्यवाद, नमस्ते।"
+    }
+   ]
+  }
+ ]
+}
